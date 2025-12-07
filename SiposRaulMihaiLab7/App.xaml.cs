@@ -1,6 +1,6 @@
 ﻿using System;
 using System.IO;
-using Nume_Pren_Lab7.Data;
+using SiposRaulMihaiLab7.Data;
 
 namespace SiposRaulMihaiLab7;
 
