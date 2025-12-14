@@ -1,5 +1,6 @@
 using System;
 using SQLite;
+using SQLiteNetExtensions.Attributes;
 
 namespace SiposRaulMihaiLab7.Models
 {
@@ -12,5 +13,8 @@ namespace SiposRaulMihaiLab7.Models
         public string Description { get; set; }
 
         public DateTime Date { get; set; }
+
+        [ForeignKey(typeof(Shop))]
+        public int ShopID { get; set; }
     }
 }

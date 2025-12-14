@@ -13,6 +13,10 @@
             </Editor.Behaviors>
         </Editor>
 
+        <Picker x:Name="ShopPicker"
+                Title="Enter Shop Name"
+                Margin="0,10,0,10"/>
+
         <Grid>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />

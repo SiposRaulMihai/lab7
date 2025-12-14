@@ -15,12 +15,34 @@ public partial class ListPage : ContentPage
         base.OnAppearing();
         var shopl = (ShopList)BindingContext;
         listView.ItemsSource = await App.Database.GetListProductsAsync(shopl.ID);
+
+        // Load shops into picker
+        ShopPicker.ItemsSource = await App.Database.GetShopsAsync();
+        ShopPicker.ItemDisplayBinding = new Binding("ShopDetails");
+
+        // Set selected shop if already assigned
+        if (shopl.ShopID != 0)
+        {
+            var shops = await App.Database.GetShopsAsync();
+            var selectedShop = shops.FirstOrDefault(s => s.ID == shopl.ShopID);
+            if (selectedShop != null)
+            {
+                ShopPicker.SelectedItem = selectedShop;
+            }
+        }
     }
 
     async void OnSaveButtonClicked(object sender, EventArgs e)
     {
         var slist = (ShopList)BindingContext;
         slist.Date = DateTime.UtcNow;
+
+        // Save selected shop
+        if (ShopPicker.SelectedItem is Shop selectedShop)
+        {
+            slist.ShopID = selectedShop.ID;
+        }
+
         await App.Database.SaveShopListAsync(slist);
         await Navigation.PopAsync();
     }
